@@ -1,0 +1,39 @@
+networks:
+  internal:
+    driver: bridge
+    ipam:
+      driver: default
+      config:
+        - subnet: 172.20.0.0/28
+          gateway: 172.20.0.1
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: docker/api.Dockerfile
+    networks:
+      internal:
+        ipv4_address: 172.20.0.2
+    expose:
+      - 8001
+    ports:
+      - '8001:8001'
+    restart: always
+    volumes:
+      - type: bind
+        source: ../api-example
+        target: /home/tutorial
+  workspace:
+    image: mltooling/ml-workspace-minimal:0.13.2
+    networks:
+      internal:
+        ipv4_address: 172.20.0.3
+    ports:
+      - '8888:8080'
+    environment:
+      - API_URL=172.20.0.2:8001
+    restart: always
+    volumes:
+      - type: bind
+        source: ../workspace
+        target: /workspace

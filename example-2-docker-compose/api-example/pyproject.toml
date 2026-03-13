@@ -1,0 +1,15 @@
+[project]
+name = "example_api"
+version = "0.1.0"
+description = "Example API application"
+requires-python = ">=3.12"
+keywords = ["tutorial", "docker", "api"]
+authors = [
+    { name = "Maciej Bialoglowski", email = "mbialoglowski@gmail.com" }
+]
+
+dependencies = [
+    "pydantic==2.5.3",
+    "fastapi==0.109.0",
+    "uvicorn==0.26.0",
+]
